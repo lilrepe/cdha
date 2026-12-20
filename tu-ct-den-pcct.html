@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tài liệu tự học từ phép chiếu CT, năm thế hệ máy và chuỗi tạo ảnh đến nguyên lý và lợi ích của CT đếm photon.">
+<title>Từ CT đến CT đếm photon · Tài liệu tự học</title>
+<style>
+:root{color-scheme:light;--ink:#142e33;--muted:#465d61;--paper:#f6f5ed;--white:#fffef9;--line:#d5ded6;--teal:#176055;--mint:#dff0e5;--dark:#123b39;--gold:#f6c979;--sand:#fff0d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #9e4c0a;outline-offset:4px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.14}
+h1{font-size:clamp(3rem,8vw,6.5rem);letter-spacing:-.05em;margin-bottom:1rem}
+h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.025em;margin-bottom:.7rem}
+h3{font-size:1.11rem;line-height:1.4;margin-bottom:.45rem}
+p,ol,ul{margin-bottom:.85rem}
+ul,ol{padding-left:1.28rem}
+li+li{margin-top:.33rem}
+.wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+header{background:var(--dark);color:var(--white);padding:clamp(2.8rem,7vw,6rem) 0 2.6rem;border-bottom:6px solid #92beab}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:3rem}
+.eyebrow,.label{font-weight:750;font-size:.78rem;letter-spacing:.11em;text-transform:uppercase}
+.eyebrow{color:var(--gold);margin-bottom:1rem}
+.download{display:inline-block;color:var(--white);margin-top:.9rem;text-underline-offset:.24em}.download[hidden]{display:none}
+.lede{font-size:clamp(1rem,2vw,1.22rem);max-width:39rem;margin-bottom:.2rem;color:#e3f2e9}
+.path{margin:0;padding:0;list-style:none;border-left:1px solid #72998d}
+.path li{display:flex;gap:.85rem;align-items:baseline;padding:.58rem 0 .58rem 1.15rem;margin:0}
+.path span{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.83rem}
+.path a{color:var(--white);text-decoration:none}
+.path a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(1rem,5vw,4rem);align-items:start}
+.sidenav{position:sticky;top:1.4rem;padding-top:2.4rem}
+.sidenav ul{list-style:none;padding:0;margin:0}
+.sidenav a{display:block;font-size:.89rem;color:var(--ink);text-decoration:none;padding:.42rem .55rem;border-left:2px solid var(--line)}
+.sidenav a:hover,.sidenav a:focus-visible{border-color:var(--teal);background:var(--mint)}
+main{min-width:0}
+section{scroll-margin-top:1.2rem;padding:2.6rem 0 2.8rem;border-bottom:1px solid var(--line)}
+.label{color:var(--teal);margin-bottom:.55rem}
+.sources,.note,figcaption{font-size:.9rem;color:var(--muted)}
+.sources{margin-bottom:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.card,.lab{border:1px solid var(--line);background:var(--white);border-radius:12px;padding:clamp(.95rem,3vw,1.5rem);min-width:0}
+.card>*,.lab>*{max-width:100%}
+.card>:last-child,.lab>:last-child,.callout>:last-child,details>:last-child{margin-bottom:0}
+.callout{padding:.95rem 1.1rem;background:var(--mint);border-left:4px solid var(--teal);margin:1rem 0;border-radius:0 9px 9px 0}
+.caution{background:var(--sand);border-color:#956125}
+.lab{margin:1rem 0}
+.lab-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 .85rem;min-width:0}
+legend{font-weight:700;margin-bottom:.45rem}
+.choices{display:flex;gap:.45rem;flex-wrap:wrap}
+.choices label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;border:1px solid #b5c8bc;border-radius:8px;padding:.35rem .58rem;background:var(--white)}
+.choices label:has(:checked){background:var(--mint);border-color:var(--teal)}
+.choices input{accent-color:var(--teal);margin:0}
+.projection{width:100%;max-width:300px;border-collapse:separate;border-spacing:3px;text-align:center;table-layout:fixed}
+.projection td{background:var(--mint);font-size:1.23rem;font-weight:750}
+.projection th{font-size:.8rem;background:#f3e8d0;color:var(--ink)}
+.projection td,.projection th{border:0;border-radius:5px;padding:.38rem}
+.result{background:var(--mint);padding:.8rem 1rem;border-radius:8px;min-height:3.1rem}
+button{background:var(--teal);color:white;font:inherit;font-size:.9rem;font-weight:700;border:1px solid var(--teal);border-radius:7px;padding:.4rem .8rem;cursor:pointer}
+button:hover{background:var(--dark)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+table{width:100%;border-collapse:collapse}
+.scroll table{min-width:530px}
+th,td{text-align:left;vertical-align:top;padding:.75rem .85rem;border-bottom:1px solid var(--line)}
+th{background:#e3eee6;font-size:.92rem}
+tr:last-child>td{border-bottom:0}
+.scroll tbody tr:nth-child(even){background:#faf9f2}
+.projection td,.projection th{text-align:center}
+.chain{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-block:1.1rem}
+.chain li{display:flex;align-items:center;gap:.55rem;margin:0;font-size:.92rem;font-weight:680}
+.chain li:not(:last-child)::after{content:"→";color:var(--teal);font-size:1.15rem}
+.chain span{display:block;padding:.42rem .66rem;background:var(--mint);border-radius:6px}
+.chain .change{background:var(--teal);color:white}
+details{padding:.65rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--white);margin:.55rem 0}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.6rem}
+.prompts{display:grid;gap:.65rem;padding:0;list-style:none}
+.prompts li{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:.65rem .85rem;display:flex;align-items:start;justify-content:space-between;gap:.75rem;margin:0}
+.prompts button{white-space:nowrap}
+textarea{display:block;width:100%;min-height:10rem;resize:vertical;padding:.7rem;color:var(--ink);background:var(--white);border:1px solid #8da99a;border-radius:8px;font:inherit}
+footer{padding:1.6rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+@media(max-width:840px){.sidenav{display:none}.layout{display:block}.hero{gap:1.6rem}}
+@media(max-width:590px){.wrap{width:calc(100% - 2rem)}.hero,.grid,.lab-body{grid-template-columns:1fr}.path{margin-top:.15rem}.path li{padding-block:.24rem}section{padding:2rem 0}.scroll table{min-width:490px}.prompts li{flex-wrap:wrap}}
+@media print{body{background:white;font-size:10pt}.wrap{width:100%}.layout,.hero{display:block}header{background:white;color:black;padding:.6rem 0;border-bottom:1px solid #bbb}h1{font-size:32pt;letter-spacing:0}.lede,.eyebrow{color:black}.sidenav,.path,button,.choices{display:none}section{padding:.9rem 0}.card,.lab,.callout,details{break-inside:avoid}.scroll{overflow:visible}.scroll table{min-width:0}a{color:#111}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Tài liệu tự học · Chẩn đoán hình ảnh</p>
+      <h1>Từ CT đến<br>CT đếm photon</h1>
+      <p class="lede">CT đo gì, năm thế hệ máy đã thay đổi điều gì, và vì sao đếm photon có thể giúp nhìn rõ hơn lòng mạch vôi hóa?</p>
+      <a class="download" href="/tai-html" id="download-html" hidden>Tải bản HTML để đọc offline ↓</a>
+    </div>
+    <ol class="path" aria-label="Lộ trình học">
+      <li><span>01</span><a href="#phep-do">Từ tia X đến voxel</a></li>
+      <li><span>02</span><a href="#the-he">Từ thế hệ 1 đến 5</a></li>
+      <li><span>03</span><a href="#phan-cung">Từ gantry đến màn hình</a></li>
+      <li><span>04</span><a href="#pcct">Từ tích phân đến đếm photon</a></li>
+    </ol>
+  </div>
+</header>
+<div class="wrap layout">
+  <nav class="sidenav" aria-label="Mục lục">
+    <p class="label">Mục lục</p>
+    <ul>
+      <li><a href="#lo-trinh">Đọc slide nào?</a></li>
+      <li><a href="#phep-do">CT đo gì?</a></li>
+      <li><a href="#the-he">Năm thế hệ CT</a></li>
+      <li><a href="#phan-cung">Phần cứng và DAS</a></li>
+      <li><a href="#pcct">PCCT cải tiến ở đâu?</a></li>
+      <li><a href="#bang-chung">Đọc paper theo câu hỏi</a></li>
+      <li><a href="#van-dap">Tự kiểm tra</a></li>
+      <li><a href="#chat-moi">Mang sang chat mới</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="lo-trinh" aria-labelledby="lo-trinh-title">
+      <h2 id="lo-trinh-title">Đọc slide nào trước?</h2>
+      <p>Học từ hai bài giảng của cô. Khi đã tự giải thích được cách CT lấy dữ liệu và dựng ảnh, chuyển sang các paper để kiểm tra vì sao PCCT tạo ra kết quả khác. Phần nghiên cứu phục vụ bốn mục cô nhấn mạnh: nguyên lý, cấu tạo, chuỗi tạo ảnh và đặc tính kỹ thuật.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Bài 12 · Introduction of CT</h3>
+          <ul>
+            <li><strong>10–17, 19–22, 51–55:</strong> phép chiếu, bài toán ngược, HU và tái tạo.</li>
+            <li><strong>28–39:</strong> năm thế hệ và hình học quét.</li>
+            <li><strong>40–49, 58–65:</strong> quét xoắn ốc, đa dãy, độ phân giải, nhiễu và liều.</li>
+          </ul>
+          <p><a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf">Mở bài 12 (PDF)</a></p>
+        </article>
+        <article class="card">
+          <h3>Bài 13 · CT instrumentation</h3>
+          <ul>
+            <li><strong>3–11:</strong> sơ đồ khối, gantry và đường dữ liệu.</li>
+            <li><strong>32–35:</strong> bộ lọc hình nơ và bộ chuẩn trực.</li>
+            <li><strong>38–42, 49–53:</strong> detector và hệ thu nhận dữ liệu (DAS).</li>
+          </ul>
+          <p><a href="https://github.com/lilrepe/cdha/blob/main/13-%20CT%20instrumentation.pdf">Mở bài 13 (PDF)</a></p>
+        </article>
+      </div>
+      <p class="note">Phạm vi học dùng bài giảng và paper. Các mô hình tương tác dưới đây là ví dụ sư phạm. Khi chọn hình cho bài nộp, dùng hình từ tài liệu gốc và chú thích nguồn. <a href="https://github.com/lilrepe/cdha/blob/main/yeucaucuacoha.md">Yêu cầu của cô</a></p>
+    </section>
+    <section id="phep-do" aria-labelledby="phep-do-title">
+      <p class="label">01 · Phép đo và tái tạo</p>
+      <h2 id="phep-do-title">Một đường tia cho biết điều gì?</h2>
+      <p class="sources"><a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf#page=10">Bài 12, slide 10–17</a> · <a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf#page=19">19–22</a> · <a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf#page=51">51–55</a></p>
+      <p>Detector đo tín hiệu tia X truyền qua bệnh nhân. Tín hiệu phụ thuộc vào độ suy giảm <strong>trên cả đường tia</strong>. Trong mô hình tia đơn năng lượng, nếu <i>I</i><sub>0</sub> là cường độ tới và <i>I</i> là cường độ sau vật, phép đo sau logarit <strong>−ln(<i>I</i>/<i>I</i><sub>0</sub>)</strong> là tích phân hệ số suy giảm dọc đường tia. Tái tạo dùng nhiều đường tia từ nhiều góc để ước lượng độ suy giảm tại từng voxel.</p>
+      <div class="lab">
+        <h3>Thử lưới 2×2</h3>
+        <p>Mỗi ô là một giá trị suy giảm giả định. Hãy thử hai vật khác nhau và xem các tổng theo hàng, cột và đường chéo qua ô trên trái, dưới phải.</p>
+        <div class="lab-body">
+          <div>
+            <fieldset class="choices">
+              <legend>Chọn vật</legend>
+              <label><input type="radio" name="object" value="a" checked> Vật A</label>
+              <label><input type="radio" name="object" value="b"> Vật B</label>
+            </fieldset>
+            <table class="projection" aria-label="Lưới suy giảm và tổng theo hàng, cột">
+              <tbody>
+                <tr><td id="v0">1</td><td id="v1">3</td><th id="r0">Hàng: 4</th></tr>
+                <tr><td id="v2">4</td><td id="v3">2</td><th id="r1">Hàng: 6</th></tr>
+                <tr><th id="c0">Cột: 5</th><th id="c1">Cột: 5</th><th aria-label="Ô trống"></th></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <fieldset class="choices">
+              <legend>Dữ liệu quan sát</legend>
+              <label><input type="checkbox" id="diagonal"> Thêm đường chéo</label>
+            </fieldset>
+            <p class="result" id="projection-result" role="status">Tổng hàng: 4 và 6. Tổng cột: 5 và 5.</p>
+            <p class="note">Mô hình dùng tổng đơn giản. Máy thật tính theo độ dài đường tia qua từng vùng và có nhiều phép đo theo góc.</p>
+          </div>
+        </div>
+        <details><summary>Vì sao cần thêm góc?</summary><p>Vật A và B có cùng tổng hàng (4, 6) và cột (5, 5), nhưng tổng chéo lần lượt là <strong>3 và 5</strong>. Dữ liệu hàng và cột chưa đủ để phân biệt hai vật. Phép chiếu thêm cung cấp thông tin mới về vị trí của các vùng suy giảm.</p></details>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Chiếu ngược có lọc (FBP)</h3><p>Chiếu ngược đưa giá trị đo trở lại dọc các đường tia. Cộng nhiều góc giúp định vị cấu trúc, nhưng chiếu ngược đơn thuần làm tín hiệu lan và ảnh mờ. FBP lọc dữ liệu chiếu trước khi chiếu ngược để bù độ mờ đó.</p></article>
+        <article class="card"><h3>HU và hiển thị</h3><p>Đơn vị Hounsfield (HU) biểu diễn độ suy giảm tương đối so với nước. Nước khoảng 0 HU, không khí khoảng −1000 HU. Cửa sổ ảnh chọn khoảng HU để ánh xạ sang thang xám, giúp đọc cấu trúc quan tâm.</p></article>
+      </div>
+    </section>
+    <section id="the-he" aria-labelledby="the-he-title">
+      <p class="label">02 · Hình học quét</p>
+      <h2 id="the-he-title">Năm thế hệ CT</h2>
+      <p class="sources"><a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf#page=28">Bài 12, slide 28–39</a> · <a href="https://github.com/lilrepe/cdha/blob/main/12-%20Introduction%20of%20CT.pdf#page=40">40–49</a></p>
+      <div class="scroll" tabindex="0" aria-label="Bảng so sánh năm thế hệ CT">
+        <table>
+          <thead><tr><th scope="col">Thế hệ</th><th scope="col">Ống và detector làm gì?</th><th scope="col">Giải quyết vấn đề nào?</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 · Tia bút chì</strong></td><td>Một hoặc vài detector. Cụm ống–detector trượt ngang, quay một góc nhỏ rồi trượt tiếp.</td><td>Lấy được các phép chiếu để dựng lát cắt. Mỗi lượt thu ít tia nên phải trượt nhiều lần. Ví dụ trong slide khoảng 5 phút.</td></tr>
+            <tr><td><strong>2 · Quạt hẹp</strong></td><td>Dùng nhiều detector để thu nhiều đường tia cùng lúc. Cụm vẫn tịnh tiến rồi quay.</td><td>Giảm số lượt trượt nhờ đo đồng thời. Quạt còn hẹp nên vẫn phải trượt. Ví dụ khoảng 30 giây.</td></tr>
+            <tr><td><strong>3 · Quạt rộng, quay–quay</strong></td><td>Ống và dãy detector cong đối diện quay cùng nhau. Quạt tia phủ tiết diện cần chụp tại mỗi góc.</td><td>Bỏ bước tịnh tiến. Ví dụ cỡ 1 giây. Kênh detector lệch chuẩn có thể tạo nhiễu vòng.</td></tr>
+            <tr><td><strong>4 · Vòng detector cố định</strong></td><td>Ống quay bên trong vòng detector đứng yên. Khi ống đổi vị trí, hình học của tia tới từng detector cũng đổi.</td><td>Giảm cơ chế gây nhiễu vòng đặc trưng của thế hệ 3. Cần nhiều detector quanh gantry và vẫn quay ống cơ khí.</td></tr>
+            <tr><td><strong>5 · Chùm electron (EBCT)</strong></td><td>Lái chùm electron quét lên bia cố định để di chuyển điểm phát tia X.</td><td>Tránh giới hạn tốc độ do quay ống cơ khí. Mốc khoảng 50 ms minh họa lợi ích cho chụp tim.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Các mốc thời gian minh họa tốc độ trong bài giảng. EBCT là một nhánh phục vụ bài toán tốc độ. Hình học quay–quay vẫn phổ biến ở CT hiện đại.</p>
+      <div class="grid">
+        <article class="card"><h3>Vì sao thế hệ 3 có thể có nhiễu vòng?</h3><p>Một kênh detector gắn cố định tương đối với ống. Khi cả cụm quay, các tia của kênh đó có cùng khoảng cách đến tâm quay. Nếu nó đo lệch ở nhiều góc, sai số lặp lại có thể tạo thành vòng trong ảnh.</p></article>
+        <article class="card"><h3>Xoắn ốc và đa dãy thay đổi gì?</h3><p>Vành trượt (slip ring) cho phép gantry quay liên tục. Bàn chạy đồng thời tạo quỹ đạo xoắn ốc. Nhiều hàng detector tăng bề rộng thu nhận theo trục dọc cơ thể (trục z). Một máy có thể vừa quay–quay, vừa quét xoắn ốc, vừa có nhiều hàng detector.</p></article>
+      </div>
+    </section>
+    <section id="phan-cung" aria-labelledby="phan-cung-title">
+      <p class="label">03 · Cấu tạo và chuỗi tín hiệu</p>
+      <h2 id="phan-cung-title">Theo dấu tín hiệu qua máy CT</h2>
+      <p class="sources"><a href="https://github.com/lilrepe/cdha/blob/main/13-%20CT%20instrumentation.pdf#page=3">Bài 13, slide 3–11</a> · <a href="https://github.com/lilrepe/cdha/blob/main/13-%20CT%20instrumentation.pdf#page=32">32–35</a> · <a href="https://github.com/lilrepe/cdha/blob/main/13-%20CT%20instrumentation.pdf#page=38">38–42</a> · <a href="https://github.com/lilrepe/cdha/blob/main/13-%20CT%20instrumentation.pdf#page=49">49–53</a></p>
+      <ol class="chain" aria-label="Đường đi của tia X và tín hiệu trong CT">
+        <li><span>Ống tia X</span></li><li><span>Lọc và chuẩn trực</span></li><li><span>Bệnh nhân</span></li><li><span class="change">Detector và DAS</span></li><li><span>Tái tạo</span></li><li><span>Hiển thị</span></li>
+      </ol>
+      <div class="grid">
+        <article class="card"><h3>Trước và sau bệnh nhân</h3><p>Bộ lọc hình nơ (bowtie filter) điều chỉnh cường độ chùm tia theo vị trí, thường làm yếu tia ở rìa nhiều hơn ở giữa. Chuẩn trực phía nguồn giới hạn bề rộng chùm. Các vách hoặc bộ chuẩn trực phía detector giúp giảm tia tán xạ đến đầu dò.</p></article>
+        <article class="card"><h3>Từ điện tích đến dữ liệu số</h3><p>Với đầu dò tích phân năng lượng (EID) thường gặp, ánh sáng từ lớp nhấp nháy được photodiode chuyển thành tín hiệu điện. Sơ đồ DAS trong slide theo đường <strong>khuếch đại → lấy mẫu và giữ (S/H) → chuyển đổi tương tự–số (ADC) → xử lý</strong>. Máy tính dùng dữ liệu theo góc để tái tạo ảnh.</p></article>
+      </div>
+      <div class="callout"><strong>Phân biệt ba câu hỏi khi đọc thông số.</strong> Độ phân giải không gian cho biết phân biệt được chi tiết nhỏ đến đâu. Độ phân giải thời gian cho biết ảnh chịu ảnh hưởng của chuyển động trong khoảng thời gian nào. Khả năng phân biệt tương phản thấp còn phụ thuộc nhiễu, liều và cách tái tạo.</div>
+    </section>
+    <section id="pcct" aria-labelledby="pcct-title">
+      <p class="label">04 · Đầu dò đếm photon</p>
+      <h2 id="pcct-title">PCCT cải tiến ở đâu?</h2>
+      <p><strong>Có thể giữ hình học quay–quay của thế hệ 3 và thay cách đo ở từng góc.</strong> PCCT đổi detector và mạch đọc, từ tích phân tín hiệu của nhiều photon sang đếm xung theo ngưỡng năng lượng. Sự thay đổi ở đầu vào cũng cho phép cách xử lý và đầu ra khác nhau.</p>
+      <div class="grid">
+        <article class="card"><h3>EID · Tích phân năng lượng</h3><p>Tia X → ánh sáng trong chất nhấp nháy → tín hiệu điện → tổng tín hiệu trong khoảng đo. Photon gửi nhiều năng lượng hơn thường đóng góp nhiều hơn vào tổng.</p></article>
+        <article class="card"><h3>PCD · Đếm theo ngưỡng</h3><p>Tia X tạo cặp electron–lỗ trống trong bán dẫn. Điện trường kéo điện tích về điện cực. Mạch đọc tạo xung, so biên độ xung với các ngưỡng và tăng bộ đếm tương ứng.</p></article>
+      </div>
+      <div class="lab">
+        <h3>Hai chùm tia có cùng tổng năng lượng</h3>
+        <p>Giả sử photon để lại toàn bộ năng lượng trong detector và các xung tách nhau. Đặt hai ngưỡng ở 25 và 50 keV.</p>
+        <div class="lab-body">
+          <fieldset class="choices">
+            <legend>Chọn chùm tới một pixel</legend>
+            <label><input type="radio" name="beam" value="two" checked> 2 × 30 keV</label>
+            <label><input type="radio" name="beam" value="one"> 1 × 60 keV</label>
+          </fieldset>
+          <div class="result" id="beam-result" role="status"><strong>EID:</strong> tín hiệu tương ứng tổng 60 keV.<br><strong>PCD:</strong> 2 xung trên 25 keV, 0 xung trên 50 keV.</div>
+        </div>
+        <p class="note">Trong ví dụ này, lấy số đếm trên 25 keV trừ số đếm trên 50 keV để lấy số xung trong dải giữa hai ngưỡng.</p>
+      </div>
+      <h3>Hai nhánh đầu ra</h3>
+      <ol>
+        <li><strong>Ảnh giải phẫu:</strong> dùng dữ liệu chiếu theo cấu hình của chế độ quét để tái tạo ảnh suy giảm. Pixel nhỏ, lát mỏng và bộ lọc tái tạo phù hợp giúp giữ chi tiết nhỏ, nhưng cấu hình sắc hơn có thể làm ảnh nhiễu hơn.</li>
+        <li><strong>Ảnh phổ:</strong> nếu chế độ quét cung cấp nhiều dải năng lượng, có thể dùng chúng để phân tách vật liệu và tạo bản đồ iodine hoặc ảnh đơn năng lượng ảo. Tùy thuật toán, phân tách có thể thực hiện trên dữ liệu chiếu hoặc trên ảnh đã tái tạo.</li>
+      </ol>
+      <div class="callout caution"><strong>Máy thật có sai số.</strong> Chia sẻ điện tích (<i>charge sharing</i>) có thể làm nhiều pixel cùng nhận một phần tín hiệu của một photon. Xung chồng nhau (<i>pulse pile-up</i>) có thể làm mất số đếm hoặc làm lệch năng lượng đo được. Cần hiệu chuẩn, hiệu chỉnh hoặc mô hình hóa đáp ứng detector. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3786515/">Taguchi &amp; Iwanczyk</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9000208/">Wang &amp; Pelc</a></div>
+      <h3>Vì sao lòng mạch vôi hóa có thể nhìn rõ hơn?</h3>
+      <p>Khi một voxel chứa cả vôi và lòng mạch, giá trị trong voxel là kết quả pha trộn. Vôi có thể trông lớn hơn kích thước thật và che bớt lòng mạch, gọi là <i>calcium blooming</i>. Độ phân giải không gian cao hơn có thể giảm sự pha trộn này. Khi so sánh ảnh, kiểm tra thêm độ dày lát, bộ lọc tái tạo, chuyển động tim và liều. Cấu hình độ phân giải siêu cao (UHR) có thể cần nhiều photon hơn để kiểm soát nhiễu.</p>
+    </section>
+    <section id="bang-chung" aria-labelledby="bang-chung-title">
+      <h2 id="bang-chung-title">Đọc paper theo câu hỏi</h2>
+      <p>Dùng các bài giảng để giải thích cấu trúc CT chung, rồi chọn mỗi paper theo điều cần chứng minh.</p>
+      <div class="scroll" tabindex="0" aria-label="Bảng chọn nguồn theo câu hỏi">
+        <table>
+          <thead><tr><th scope="col">Câu hỏi</th><th scope="col">Nguồn và phần nên khai thác</th></tr></thead>
+          <tbody>
+            <tr><td>Detector tạo và đếm xung thế nào?</td><td>Taguchi &amp; Iwanczyk cho vật lý và sai số. Leng Hình 1–2 cho đối chiếu EID–PCD và cách đếm theo ngưỡng. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3786515/">Taguchi</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6542627/">Leng</a></td></tr>
+            <tr><td>Gantry và thông số máy ra sao?</td><td>Leng Hình 3a minh họa nguyên mẫu có một EID và một PCD. Rajendran mô tả hệ thương mại NAEOTOM Alpha hai nguồn và đo MTF, độ phân giải theo trục z, nhiễu, định lượng iodine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6542627/">Leng</a> · <a href="https://doi.org/10.1148/radiol.212579">Rajendran</a></td></tr>
+            <tr><td>Từ số đếm đến ảnh phổ thế nào?</td><td>Wang &amp; Pelc, các mục <i>Material Decomposition</i> và <i>Accounting for Non-Idealities</i>. Mergen là ví dụ xóa vôi ảo, trong đó 10/81 tổn thương bị loại do xóa mảng vôi sai. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9000208/">Wang &amp; Pelc</a> · <a href="https://doi.org/10.3389/fcvm.2024.1367463">Mergen</a></td></tr>
+            <tr><td>Cùng bệnh nhân, PCCT và EID-CT cho ảnh khác thế nào?</td><td>McCollough Hình 3 minh họa đối chiếu hai máy. Nghiên cứu so sánh hai quy trình chụp, với lát cắt và bộ lọc tái tạo có thể khác nhau. Không có chuẩn chụp mạch xâm lấn. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12443222/">McCollough</a></td></tr>
+            <tr><td>Đo hẹp trên PCCT gần với chuẩn xâm lấn đến đâu?</td><td>Kotronias Hình 1 đặt cạnh hai chế độ trên PCCT, UHR và độ phân giải chuẩn, với chụp mạch vành định lượng 3D (3D-QCA). Dùng cho ca minh họa vôi hóa và đối chiếu chuẩn. <a href="https://doi.org/10.1016/j.jcmg.2024.11.005">Kotronias</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="van-dap" aria-labelledby="van-dap-title">
+      <h2 id="van-dap-title">Tự kiểm tra trước khi đọc tiếp</h2>
+      <p>Thử trả lời thành tiếng rồi mới mở đáp án.</p>
+      <details><summary>1. Detector có đo trực tiếp HU của từng voxel không?</summary><p>Detector đo tín hiệu truyền qua theo đường tia. Tái tạo kết hợp các phép đo từ nhiều góc để ước lượng độ suy giảm tại từng voxel. HU biểu diễn giá trị đã tái tạo tương đối so với nước.</p></details>
+      <details><summary>2. Vì sao thế hệ 2 vẫn trượt, còn thế hệ 3 bỏ được bước này?</summary><p>Quạt hẹp của thế hệ 2 chỉ phủ một phần tiết diện ở mỗi vị trí. Quạt rộng của thế hệ 3 phủ vùng cần chụp ở mỗi góc, nên chỉ cần quay cụm ống–detector để đổi góc.</p></details>
+      <details><summary>3. Một máy vừa thuộc hình học thế hệ 3, vừa xoắn ốc, vừa là PCCT được không?</summary><p>Được. Quay–quay là hình học của ống và detector. Xoắn ốc mô tả quỹ đạo khi gantry quay liên tục và bàn chạy. PCCT mô tả cách detector đo photon.</p></details>
+      <details><summary>4. Vì sao ảnh mạch vành PCCT sắc hơn vẫn chưa đủ để kết luận độ chính xác chẩn đoán cao hơn?</summary><p>Ảnh sắc hơn giúp nhìn biên và lòng mạch, nhưng độ chính xác cần đánh giá trên một quần thể và so với chuẩn phù hợp. McCollough cho đối chiếu trực tiếp với EID-CT. Kotronias cho đối chiếu với 3D-QCA trên hai chế độ PCCT. Hai nghiên cứu trả lời hai câu hỏi khác nhau.</p></details>
+      <details><summary>5. PCCT có luôn giảm liều không?</summary><p>Liều phụ thuộc mục tiêu chụp, kích thước bệnh nhân, chế độ quét, lát cắt và mức nhiễu chấp nhận được. Nếu dùng dữ liệu của một nghiên cứu, cần ghi rõ quy trình và tiêu chí chất lượng ảnh khi so sánh.</p></details>
+    </section>
+    <section id="chat-moi" aria-labelledby="chat-moi-title">
+      <h2 id="chat-moi-title">Mang sang chat mới</h2>
+      <label for="chat-context"><strong>Đoạn mở đầu để dán vào chat</strong></label>
+      <textarea id="chat-context" readonly spellcheck="false">Tôi học CT để sau đó hiểu vì sao CT đếm photon (PCCT) có thể cải thiện ảnh. Repo: https://github.com/lilrepe/cdha. Giai đoạn đầu chỉ dùng slide của cô ngoài thư mục papers, ưu tiên Bài 12 Introduction of CT và Bài 13 CT instrumentation. Đừng đọc giáo trình. Hãy dạy bằng tiếng Việt, ghi số slide, dùng ví dụ nhỏ và kiểm tra hiểu sau mỗi chủ đề.
+
+Lộ trình: (1) Bài 12 slide 10–17, 19–22, 51–55: suy giảm theo đường tia, phép chiếu, FBP, HU. (2) Slide 28–49: năm thế hệ CT, điểm nghẽn mỗi thế hệ giải quyết, quét xoắn ốc và đa dãy. (3) Bài 13 slide 3–11, 32–35, 38–42, 49–53: gantry, lọc, chuẩn trực, detector và DAS. (4) Giữ hình học thế hệ 3 và thay EID bằng PCD: theo dấu tín hiệu đến ảnh giải phẫu và ảnh phổ. (5) Giải thích vì sao độ phân giải không gian có thể giảm blooming trong mạch vành vôi hóa, ảnh hưởng của liều, bộ lọc tái tạo và chuyển động. Sau đó dùng Leng, Wang &amp; Pelc, Rajendran, McCollough và Kotronias để kiểm chứng theo từng câu hỏi. Bám yêu cầu trong yeucaucuacoha.md.
+
+Bắt đầu bằng ví dụ CT 2×2. Sau đó hỏi tôi một câu để kiểm tra tôi đã phân biệt phép đo trên đường tia với giá trị của từng voxel chưa.</textarea>
+      <p><button type="button" data-copy="chat-context">Sao chép đoạn mở đầu</button></p>
+      <h3>Gợi ý hỏi tiếp</h3>
+      <ul class="prompts">
+        <li><span id="q1">Dạy tôi từ đầu bằng ví dụ CT 2×2. Detector đo gì, và vì sao phải đo từ nhiều góc?</span><button type="button" data-copy="q1" aria-label="Sao chép gợi ý về CT 2×2">Sao chép</button></li>
+        <li><span id="q2">Dẫn tôi qua slide 28–39 của bài 12. Sau mỗi thế hệ CT, hỏi tôi một câu về điểm nghẽn mà nó giải quyết.</span><button type="button" data-copy="q2" aria-label="Sao chép gợi ý về các thế hệ CT">Sao chép</button></li>
+        <li><span id="q3">Giải thích vì sao thế hệ 3 có thể tạo nhiễu vòng, rồi cho tôi tự giải thích lại.</span><button type="button" data-copy="q3" aria-label="Sao chép gợi ý về nhiễu vòng">Sao chép</button></li>
+        <li><span id="q4">Dẫn tôi theo sơ đồ phần cứng bài 13, từ lúc tia X ra khỏi ống đến lúc ảnh xuất hiện.</span><button type="button" data-copy="q4" aria-label="Sao chép gợi ý về cấu tạo máy CT">Sao chép</button></li>
+        <li><span id="q5">Giữ hình học quay–quay và thay EID bằng PCD. Cho tôi dự đoán dữ liệu nào sẽ thay đổi.</span><button type="button" data-copy="q5" aria-label="Sao chép gợi ý so sánh EID và PCD">Sao chép</button></li>
+        <li><span id="q6">Giải thích vì sao PCCT có thể nhìn lòng mạch vôi hóa rõ hơn. Tách vai trò của pixel, độ dày lát cắt, bộ lọc tái tạo và chuyển động tim.</span><button type="button" data-copy="q6" aria-label="Sao chép gợi ý về mạch vành vôi hóa">Sao chép</button></li>
+        <li><span id="q7">Hỏi vấn đáp tôi: PCCT tốt hơn ở chỉ số nào, trong điều kiện nào, và paper nào chứng minh được điều đó?</span><button type="button" data-copy="q7" aria-label="Sao chép gợi ý luyện vấn đáp">Sao chép</button></li>
+      </ul>
+      <p id="copy-status" class="note" role="status"></p>
+    </section>
+  </main>
+</div>
+<footer class="wrap">Bài giảng nguồn và paper mở qua liên kết khi có mạng. Các phần học và bài tập trong trang chạy offline.</footer>
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+if (location.protocol === "http:" || location.protocol === "https:") {
+  byId("download-html").hidden = false;
+}
+const objects = {a: [1, 3, 4, 2], b: [2, 2, 3, 3]};
+
+function renderProjection() {
+  const cells = objects[document.querySelector('input[name="object"]:checked').value];
+  const [a, b, c, d] = cells;
+  const rows = [a + b, c + d];
+  const columns = [a + c, b + d];
+  cells.forEach((value, i) => { byId("v" + i).textContent = value; });
+  rows.forEach((value, i) => { byId("r" + i).textContent = "Hàng: " + value; });
+  columns.forEach((value, i) => { byId("c" + i).textContent = "Cột: " + value; });
+  const diagonal = byId("diagonal").checked ? " Tổng chéo: " + (a + d) + "." : "";
+  byId("projection-result").textContent =
+    "Tổng hàng: " + rows.join(" và ") + ". Tổng cột: " + columns.join(" và ") + "." + diagonal;
+}
+
+function renderBeam() {
+  const two = document.querySelector('input[name="beam"]:checked').value === "two";
+  byId("beam-result").innerHTML = two
+    ? "<strong>EID:</strong> tín hiệu tương ứng tổng 60 keV.<br><strong>PCD:</strong> 2 xung trên 25 keV, 0 xung trên 50 keV."
+    : "<strong>EID:</strong> tín hiệu tương ứng tổng 60 keV.<br><strong>PCD:</strong> 1 xung trên 25 keV, 1 xung trên 50 keV.";
+}
+
+document.querySelectorAll('input[name="object"], #diagonal').forEach((input) => {
+  input.addEventListener("change", renderProjection);
+});
+document.querySelectorAll('input[name="beam"]').forEach((input) => {
+  input.addEventListener("change", renderBeam);
+});
+renderProjection();
+renderBeam();
+
+async function copyText(text) {
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // An offline file or local browser policy can block the Clipboard API.
+    }
+  }
+  const buffer = document.createElement("textarea");
+  buffer.value = text;
+  buffer.setAttribute("readonly", "");
+  buffer.setAttribute("aria-label", "Nội dung cần sao chép");
+  buffer.style.position = "fixed";
+  buffer.style.left = "-9999px";
+  const previousFocus = document.activeElement;
+  document.body.append(buffer);
+  buffer.select();
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch { /* Manual selection stays available. */ }
+  buffer.remove();
+  previousFocus?.focus();
+  return copied;
+}
+
+document.querySelectorAll("button[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const source = byId(button.dataset.copy);
+    const copied = await copyText(source instanceof HTMLTextAreaElement ? source.value : source.textContent);
+    if (copied) {
+      byId("copy-status").textContent = "Đã sao chép. Bạn có thể dán vào chat mới.";
+    } else {
+      if (source instanceof HTMLTextAreaElement) {
+        source.focus();
+        source.select();
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(source);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+      }
+      byId("copy-status").textContent = "Đã chọn văn bản. Nhấn Ctrl+C hoặc ⌘C để sao chép.";
+    }
+  });
+});
+</script>
+</body>
+</html>
